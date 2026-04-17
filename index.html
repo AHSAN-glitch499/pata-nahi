@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE RAW FEED | 2026 NEO-BRUTALISM</title>
+    <style>
+        /* 1. NEO-BRUTALIST DESIGN TOKENS */
+        :root {
+            --bg: #FFDE00; /* Vibrant Yellow */
+            --fg: #000000;
+            --accent: #FF5C00; /* Neon Orange */
+            --card-bg: #FFFFFF;
+            --shadow: 8px 8px 0px #000000;
+            --shadow-hover: 4px 4px 0px #000000;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Arial Black', Gadget, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        /* 2. LAYOUT ENGINE */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .header-box {
+            grid-column: span 3;
+            background: var(--card-bg);
+            border: 4px solid var(--fg);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 5rem; margin: 0; text-transform: uppercase; line-height: 0.9; }
+
+        /* 3. COMPONENT: THE BRUTAL CARD */
+        .card {
+            background: var(--card-bg);
+            border: 4px solid var(--fg);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translate(4px, 4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card.span-2 { grid-column: span 2; }
+        .card.accent { background: var(--accent); }
+
+        .card-title {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            border-bottom: 4px solid var(--fg);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+        }
+
+        /* 4. COMPONENT: INTERACTIVE TOOLS */
+        .input-group { display: flex; gap: 10px; margin-top: 20px; }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 4px solid var(--fg);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: var(--accent);
+            border: 4px solid var(--fg);
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #000;
+            text-transform: uppercase;
+        }
+
+        button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* 5. PROJECT GALLERY */
+        .project-link {
+            display: block;
+            margin-top: 10px;
+            color: var(--fg);
+            text-decoration: underline;
+            font-size: 1.2rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--bg);
+            border: 2px solid var(--fg);
+            padding: 2px 10px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .header-box, .card { grid-column: span 1 !important; }
+            h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header-box">
+        <h1>CREATIVE<br>ENGINE.</h1>
+        <p style="font-size: 1.5rem; margin-top: 20px;">NO POLISH. JUST PERFORMANCE.</p>
+    </header>
+
+    <div class="card span-2">
+        <div class="card-title">Project Cost Calculator</div>
+        <p>Estimate your 2026 development rates instantly.</p>
+        <div class="input-group">
+            <input type="number" id="hours" placeholder="Total Hours">
+            <input type="number" id="rate" placeholder="Rate ($)">
+            <button onclick="calculate()">TOTAL</button>
+        </div>
+        <h2 id="calc-result" style="margin-top: 20px; font-size: 3rem;">$0</h2>
+    </div>
+
+    <div class="card accent">
+        <div class="card-title">Status</div>
+        <p style="font-size: 2rem;">AVAIL: YES</p>
+        <p>Accepting new <b>Neo-Brutalist</b> commissions.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Selected Works</div>
+        <div>
+            <span class="tag">WEB3</span><span class="tag">UI</span>
+            <a href="#" class="project-link">HYPER-VOID.APP</a>
+        </div>
+        <div style="margin-top: 20px;">
+            <span class="tag">MOBILE</span><span class="tag">NODE</span>
+            <a href="#" class="project-link">CORE_SYSTEM.V2</a>
+        </div>
+    </div>
+
+    <div class="card span-2">
+        <div class="card-title">Direct Connection</div>
+        <div class="input-group">
+            <input type="text" placeholder="Drop your email here...">
+            <button>SUBSCRIBE</button>
+        </div>
+        <p style="margin-top: 15px; font-size: 0.8rem;">I'll send you a PDF of my 2026 Design Philosophy.</p>
+    </div>
+</div>
+
+<script>
+    // 6. FUNCTIONAL LOGIC
+    function calculate() {
+        const h = document.getElementById('hours').value;
+        const r = document.getElementById('rate').value;
+        const result = document.getElementById('calc-result');
+        
+        if(h && r) {
+            const total = h * r;
+            // Simple animation effect
+            result.innerText = `$${total.toLocaleString()}`;
+            result.style.color = "var(--accent)";
+            setTimeout(() => { result.style.color = "var(--fg)"; }, 500);
+        } else {
+            alert("Enter numbers in both fields!");
+        }
+    }
+</script>
+
+</body>
+</html>
